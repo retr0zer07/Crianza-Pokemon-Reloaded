@@ -4,98 +4,172 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Asistente 6×10 - Pokémon Reloaded</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <style>
     :root {
-      --bg: #0c0e14;
-      --card: #161922;
-      --border: #2a2e3a;
-      --input: #0f1219;
-      --text: #e8eaed;
-      --muted: #8b92a5;
-      --accent: #7c6aef;
-      --accent2: #a78bfa;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --danger: #f87171;
-      --fixed: #60a5fa;
-      --random: #fbbf24;
-      --good: #34d399;
+      --bg: #0b0d14;
+      --card: #151821;
+      --card-hover: #1c202c;
+      --border: #282d3c;
+      --input: #0d0f17;
+      --text: #f0f2f5;
+      --muted: #949ba8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent2: #818cf8;
+      --poke-red: #ef4444;
+      --poke-yellow: #f59e0b;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --fixed: #3b82f6;
+      --random: #f59e0b;
+      --good: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(239, 68, 68, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding: 16px;
-      line-height: 1.45;
+      padding: 24px 16px;
+      line-height: 1.5;
     }
     .container { max-width: 1100px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 22px; }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .header-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .header-icon {
+      font-size: 2rem;
+      color: var(--poke-red);
+      filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.4));
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
     header h1 {
-      font-size: 1.65rem;
-      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      font-size: 2.1rem;
+      background: linear-gradient(135deg, #a5b4fc, #818cf8, #60a5fa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    header p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
 
     .section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s ease;
+    }
+    .section:hover {
+      border-color: rgba(129, 140, 248, 0.3);
     }
     .section h2 {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       color: var(--accent2);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section h2 i {
+      color: var(--accent);
     }
 
     .parents-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 18px;
     }
     @media (max-width: 700px) { .parents-grid { grid-template-columns: 1fr; } }
 
     .parent-box {
-      background: #12151e;
-      border-radius: 10px;
-      padding: 14px;
+      background: #0f121a;
+      border-radius: 12px;
+      padding: 16px;
       border: 1px solid var(--border);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
     }
     .parent-box h3 {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 14px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .parent-box h3 i {
+      color: var(--accent2);
     }
     .stat-row {
       display: grid;
-      grid-template-columns: 80px 1fr;
-      gap: 8px;
+      grid-template-columns: 100px 1fr;
+      gap: 10px;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .stat-row label { font-size: 0.85rem; color: var(--muted); }
+    .stat-row label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     input[type="number"], input[type="text"] {
       width: 100%;
       background: var(--input);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       color: var(--text);
-      padding: 7px 8px;
+      padding: 8px 10px;
       font-size: 0.95rem;
       text-align: center;
       outline: none;
+      transition: all 0.2s ease;
     }
-    input:focus { border-color: var(--accent); }
-    input.ten { color: var(--success); font-weight: 700; }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+    input.ten {
+      color: var(--success);
+      font-weight: 700;
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.05);
+    }
 
     .rolls-header {
       display: flex;
@@ -156,17 +230,38 @@
       margin-top: 16px;
     }
     button {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
       color: white;
       border: none;
-      border-radius: 8px;
-      padding: 11px 20px;
+      border-radius: 10px;
+      padding: 12px 22px;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+      transition: all 0.2s ease;
     }
-    button:hover { filter: brightness(1.1); }
-    button.secondary { background: #2d3344; }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+      filter: brightness(1.05);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    button.secondary {
+      background: #1e2330;
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover {
+      background: #252b3b;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
 
     .result-card {
       background: #12151e;
@@ -246,17 +341,20 @@
 <body>
   <div class="container">
     <header>
-      <h1>Asistente 6×10</h1>
-      <p>Método de recargas · Detectar fijos vs aleatorios · Conseguir todas las stats en 10</p>
+      <div class="header-title-wrap">
+        <i class="fa-solid fa-circle-nodes header-icon"></i>
+        <h1>Asistente 6×10</h1>
+      </div>
+      <p><i class="fa-solid fa-dna"></i> Método de recargas · <i class="fa-solid fa-magnifying-glass"></i> Detectar fijos vs aleatorios · <i class="fa-solid fa-star"></i> Conseguir todas las stats en 10</p>
     </header>
 
     <!-- PADRES -->
     <div class="section">
-      <h2>1. Padres actuales</h2>
+      <h2><i class="fa-solid fa-heart"></i> 1. Padres actuales</h2>
       <div class="parents-grid">
         <div class="parent-box">
-          <h3>Padre</h3>
-          <div class="stat-row"><label>Nombre</label><input type="text" id="padre-nombre" value="Ditto P"></div>
+          <h3><i class="fa-solid fa-mars"></i> Padre</h3>
+          <div class="stat-row"><label><i class="fa-solid fa-signature"></i> Nombre</label><input type="text" id="padre-nombre" value="Ditto P"></div>
           <div class="stat-row"><label>PS</label><input type="number" id="padre-ps" min="0" max="10" value="10" oninput="markTen(this)"></div>
           <div class="stat-row"><label>Ataque</label><input type="number" id="padre-atq" min="0" max="10" value="9" oninput="markTen(this)"></div>
           <div class="stat-row"><label>Defensa</label><input type="number" id="padre-def" min="0" max="10" value="1" oninput="markTen(this)"></div>
@@ -265,8 +363,8 @@
           <div class="stat-row"><label>Velocidad</label><input type="number" id="padre-vel" min="0" max="10" value="10" oninput="markTen(this)"></div>
         </div>
         <div class="parent-box">
-          <h3>Madre</h3>
-          <div class="stat-row"><label>Nombre</label><input type="text" id="madre-nombre" value="Ditto M"></div>
+          <h3><i class="fa-solid fa-venus"></i> Madre</h3>
+          <div class="stat-row"><label><i class="fa-solid fa-signature"></i> Nombre</label><input type="text" id="madre-nombre" value="Ditto M"></div>
           <div class="stat-row"><label>PS</label><input type="number" id="madre-ps" min="0" max="10" value="1" oninput="markTen(this)"></div>
           <div class="stat-row"><label>Ataque</label><input type="number" id="madre-atq" min="0" max="10" value="9" oninput="markTen(this)"></div>
           <div class="stat-row"><label>Defensa</label><input type="number" id="madre-def" min="0" max="10" value="8" oninput="markTen(this)"></div>
@@ -280,15 +378,15 @@
     <!-- ROLLS -->
     <div class="section">
       <div class="rolls-header">
-        <h2>2. Rolls del mismo huevo</h2>
+        <h2><i class="fa-solid fa-dice"></i> 2. Rolls del mismo huevo</h2>
         <div style="font-size:0.85rem;color:var(--muted);">
           2–5 eclosiones del <strong>mismo</strong> huevo (cargando partida)
         </div>
       </div>
 
       <div class="legend">
-        <span><span class="dot" style="background:var(--fixed)"></span> Fijo (no cambia)</span>
-        <span><span class="dot" style="background:var(--random)"></span> Aleatorio (cambia al recargar)</span>
+        <span><span class="dot" style="background:var(--fixed)"></span> Fijo</span>
+        <span><span class="dot" style="background:var(--random)"></span> Aleatorio</span>
         <span><span class="dot" style="background:var(--good)"></span> Valor 10</span>
       </div>
 
@@ -309,15 +407,15 @@
       </div>
 
       <div class="actions">
-        <button onclick="analizar()">Analizar patrón del huevo</button>
-        <button class="secondary" onclick="limpiarRolls()">Limpiar rolls</button>
-        <button class="secondary" onclick="cargarEjemplo()">Cargar ejemplo</button>
+        <button onclick="analizar()"><i class="fa-solid fa-magnifying-glass-chart"></i> Analizar patrón</button>
+        <button class="secondary" onclick="limpiarRolls()"><i class="fa-solid fa-trash"></i> Limpiar</button>
+        <button class="secondary" onclick="cargarEjemplo()"><i class="fa-solid fa-file-import"></i> Ejemplo</button>
       </div>
     </div>
 
     <!-- RESULTADO -->
     <div class="section">
-      <h2>3. Análisis y qué hacer</h2>
+      <h2><i class="fa-solid fa-chart-line"></i> 3. Análisis y qué hacer</h2>
       <div id="resultado">
         <p style="color:var(--muted);text-align:center;">
           Rellena al menos 2 rolls del mismo huevo y pulsa <strong>Analizar</strong>
